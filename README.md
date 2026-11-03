@@ -2,6 +2,10 @@
 
 A SvelteKit arcade with a 2048 game and a mini crossword. The Home, About, Contact, and crossword pages were moved from Project 1 into this app.
 
+## Live site
+
+[Play Ting-Yu's Arcade](https://cs-5610-project2-blue.vercel.app/)
+
 ## Features
 
 - Play 2048 with arrow keys or by swiping the board.
