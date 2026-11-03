@@ -1,51 +1,43 @@
+<svelte:head>
+	<title>About | Ting-Yu's Arcade</title>
+</svelte:head>
+
 <main>
+	<img class="profile-image" src="/images/TingYuChen_2021.png" alt="Ting-Yu Chen" />
 
-    <img
-    class="profile-image"
-    src="/images/TingYuChen_2021.png"
-    alt="Ting-Yu Chen"
-    />
-    
-    <h1 class="about-title">About Me</h1>
+	<h1 class="about-title">About Me</h1>
 
+	<section>
+		<h2>Education</h2>
+		<p>
+			<strong>Northeastern University</strong><br />
+			M.S. in Computer Science
+		</p>
 
-    <section>
+		<p>
+			<strong>The Ohio State University</strong><br />
+			Ph.D. in Chemical Engineering
+		</p>
 
-        <h2>Education</h2>
-        <p>
-            <strong>Northeastern University</strong><br>
-            M.S. in Computer Science
-        </p>
+		<p>
+			<strong>National Taiwan University</strong><br />
+			B.S. in Chemical Engineering
+		</p>
+	</section>
 
-        <p>
-            <strong>The Ohio State University</strong><br>
-            Ph.D. in Chemical Engineering
-        </p>
+	<section>
+		<h2>Projects</h2>
+		<p>
+			<strong>NEU</strong><br />
+			selected academic and software projects
+		</p>
+	</section>
 
-        <p>
-            <strong>National Taiwan University</strong><br>
-            B.S. in Chemical Engineering
-        </p>
-
-    </section>
-
-    <section>
-        <h2>Projects</h2>
-        <p>
-            <strong>NEU</strong><br>
-            selected academic and software projects
-        </p>
-
-    </section>
-
-    <section>
-        <h2>Experience</h2>
-        <p>
-            <strong>Intel</strong><br>
-            CMP Module Development Engineer
-        </p>
-        
-    </section>
-
+	<section>
+		<h2>Experience</h2>
+		<p>
+			<strong>Intel</strong><br />
+			CMP Module Development Engineer
+		</p>
+	</section>
 </main>
-

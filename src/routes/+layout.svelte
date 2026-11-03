@@ -1,9 +1,18 @@
-<script>
+<script lang="ts">
 	import favicon from '#lib/assets/favicon.svg';
 	import '../app.css';
+	import { onMount } from 'svelte';
+	import { highScoreState } from '#lib/state/highScore.svelte.ts';
+	import type { Snippet } from 'svelte';
 
-	/** @type {{children: import('svelte').Snippet}} */
-	let { children } = $props();
+	let { children }: { children: Snippet } = $props();
+
+	onMount(() => {
+		const savedHighScore = localStorage.getItem('2048-high-score');
+		if (savedHighScore !== null) {
+			highScoreState.value = Number(savedHighScore);
+		}
+	});
 </script>
 
 <svelte:head>
@@ -26,5 +35,4 @@
 {@render children()}
 <footer>
 	<p>© 2026 Ting-Yu</p>
-
 </footer>

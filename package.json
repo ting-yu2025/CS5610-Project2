@@ -25,7 +25,10 @@
 		"vite": "^8.3.0"
 	},
 	"imports": {
-		"#lib": "./src/lib/index.js",
+		"#lib": "./src/lib/index.ts",
 		"#lib/*": "./src/lib/*"
+	},
+	"dependencies": {
+		"@ting-yu/arcade-core": "^1.1.0"
 	}
 }

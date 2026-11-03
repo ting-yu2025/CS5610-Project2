@@ -1,56 +1,34 @@
-# sv
+# Ting-Yu's Arcade
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A SvelteKit arcade with a 2048 game and a mini crossword. The Home, About, Contact, and crossword pages were moved from Project 1 into this app.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- Play 2048 with arrow keys or by swiping the board.
+- Track your score and high score, start a new game, and keep playing after reaching 2048.
+- Save your 2048 game and high score in your browser.
+- Enter an optional seed to repeat tile spawns when you make the same moves.
+- Play the mini crossword.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+2048 game logic comes from the published [@ting-yu/arcade-core](https://www.npmjs.com/package/@ting-yu/arcade-core) package.
 
-To recreate this project with the same configuration:
+## Run locally
 
-```sh
-# recreate this project
-npx sv@1.1.1 create --template minimal --types jsdoc --add prettier --install npm .
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+```bash
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+Open the local URL shown in the terminal.
 
-To create a production version of your app:
+## Check the project
 
-```sh
+```bash
+npm run check
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+## Repositories
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- [Arcade app](https://github.com/ting-yu2025/CS5610-Project2)
+- [2048 logic package](https://github.com/ting-yu2025/arcade-core)

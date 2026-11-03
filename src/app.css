@@ -1,430 +1,387 @@
-*, *::before, *::after {
-    box-sizing: border-box;
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
-
 
 :root {
-    --color-background: #ffffff;
-    --color-text: #1f1f1f;
-    --color-accent: #5b3df5;
+	--color-background: #ffffff;
+	--color-text: #1f1f1f;
+	--color-accent: #5b3df5;
 
-    --color-neutral-800: #333333;
-    --color-neutral-900: #111111;
+	--color-neutral-800: #333333;
+	--color-neutral-900: #111111;
 
-    --space-0: 0.25rem;
-    --space-1: 0.5rem;
-    --space-2: 1rem;
-    --space-3: 1.5rem;
-    --space-4: 2rem;
+	--space-0: 0.25rem;
+	--space-1: 0.5rem;
+	--space-2: 1rem;
+	--space-3: 1.5rem;
+	--space-4: 2rem;
 
-    --text-base: 1rem;
-    --text-lg: 1.25rem;
-    --text-xl: 2rem;
+	--text-base: 1rem;
+	--text-lg: 1.25rem;
+	--text-xl: 2rem;
 }
-
 
 /* --------------------
    General
 -------------------- */
 
 body {
-    background-color: var(--color-background);
-    color: var(--color-text);
+	background-color: var(--color-background);
+	color: var(--color-text);
 
-    font-family: Arial, sans-serif;
-    font-size: var(--text-base);
-    line-height: 1.5;
+	font-family: Arial, sans-serif;
+	font-size: var(--text-base);
+	line-height: 1.5;
 
-    margin: 0;
-    padding: var(--space-2);
+	margin: 0;
+	padding: var(--space-2);
 }
-
 
 header,
 main,
 footer {
-    width: 100%;
-    max-width: 65ch;
-    margin-inline: auto;
+	width: 100%;
+	max-width: 65ch;
+	margin-inline: auto;
 }
-
 
 /* --------------------
    Header / Navigation
 -------------------- */
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
 
-    gap: var(--space-2);
+	gap: var(--space-2);
 
-    position: sticky;
-    top: 0;
-    z-index: 10;
+	position: sticky;
+	top: 0;
+	z-index: 10;
 
-    background-color: var(--color-background);
+	background-color: var(--color-background);
 
-    margin-bottom: var(--space-4);
-    padding-block: var(--space-2);
+	margin-bottom: var(--space-4);
+	padding-block: var(--space-2);
 }
-
 
 header > p {
-    margin: 0;
-    font-weight: 700;
+	margin: 0;
+	font-weight: 700;
 }
-
 
 nav ul {
-    list-style: none;
+	list-style: none;
 
-    display: flex;
-    gap: var(--space-2);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
 
-    padding: 0;
-    margin: 0;
+	padding: 0;
+	margin: 0;
 }
-
 
 nav a {
-    display: inline-flex;
-    align-items: center;
+	display: inline-flex;
+	align-items: center;
 
-    min-height: 44px;
+	min-height: 44px;
 
-    color: var(--color-accent);
+	color: var(--color-accent);
 
-    text-underline-offset: 0.2em;
+	text-underline-offset: 0.2em;
 
-    transition: text-decoration-thickness 0.2s ease;
+	transition: text-decoration-thickness 0.2s ease;
 }
-
 
 nav a:hover {
-    text-decoration-thickness: 3px;
+	text-decoration-thickness: 3px;
 }
-
 
 nav a:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 2px;
+	outline: 3px solid var(--color-accent);
+	outline-offset: 2px;
 }
 
-
-nav a[aria-current="page"] {
-    font-weight: 700;
-    text-decoration-thickness: 3px;
+nav a[aria-current='page'] {
+	font-weight: 700;
+	text-decoration-thickness: 3px;
 }
-
 
 /* --------------------
    Tappable Links
 -------------------- */
 
 .tap-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
 }
-
 
 /* --------------------
    Headings
 -------------------- */
 
 h1 {
-    font-size: var(--text-xl);
-    margin-top: 0;
+	font-size: var(--text-xl);
+	margin-top: 0;
 }
-
 
 h2 {
-    font-size: var(--text-lg);
-    margin-top: 0;
+	font-size: var(--text-lg);
+	margin-top: 0;
 }
-
 
 section {
-    margin-block: var(--space-4);
+	margin-block: var(--space-4);
 }
-
 
 /* --------------------
    Crossword
 -------------------- */
 
 .crossword {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
 
-    gap: 5px;
+	gap: 5px;
 
-    background-color: var(--color-neutral-800);
-    border: 5px solid var(--color-neutral-800);
+	background-color: var(--color-neutral-800);
+	border: 5px solid var(--color-neutral-800);
 }
-
 
 .cell {
-    position: relative;
+	position: relative;
 
-    aspect-ratio: 1;
+	aspect-ratio: 1;
 
-    background-color: var(--color-background);
+	background-color: var(--color-background);
 }
-
 
 .blocked {
-    background-color: var(--color-neutral-800);
+	background-color: var(--color-neutral-800);
 }
-
 
 .clue-number {
-    position: absolute;
+	position: absolute;
 
-    top: 0.2rem;
-    left: 0.2rem;
+	top: 0.2rem;
+	left: 0.2rem;
 
-    z-index: 1;
+	z-index: 1;
 
-    font-size: 1rem;
-    line-height: 1;
+	font-size: 1rem;
+	line-height: 1;
 }
-
 
 .cell input {
-    position: absolute;
-    inset: 0;
+	position: absolute;
+	inset: 0;
 
-    width: 100%;
-    min-width: 0;
+	width: 100%;
+	min-width: 0;
 
-    height: 100%;
-    min-height: 0;
+	height: 100%;
+	min-height: 0;
 
-    border: none;
+	border: none;
 
-    background: transparent;
+	background: transparent;
 
-    text-align: center;
-    text-transform: uppercase;
+	text-align: center;
+	text-transform: uppercase;
 
-    font-size: 2rem;
+	font-size: 2rem;
 }
-
 
 .cell input:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: -3px;
+	outline: 3px solid var(--color-accent);
+	outline-offset: -3px;
 }
-
 
 /* --------------------
    Accessible hidden labels
 -------------------- */
 
 .visually-hidden {
-    position: absolute;
+	position: absolute;
 
-    width: 1px;
-    height: 1px;
+	width: 1px;
+	height: 1px;
 
-    padding: 0;
-    margin: -1px;
+	padding: 0;
+	margin: -1px;
 
-    overflow: hidden;
+	overflow: hidden;
 
-    clip: rect(0, 0, 0, 0);
+	clip: rect(0, 0, 0, 0);
 
-    white-space: nowrap;
+	white-space: nowrap;
 
-    border: 0;
+	border: 0;
 }
-
 
 /* --------------------
    Clues
 -------------------- */
 
 .clues {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
 
-    gap: var(--space-4);
+	gap: var(--space-4);
 }
-
 
 ol {
-    padding-left: var(--space-3);
+	padding-left: var(--space-3);
 }
-
 
 ol li {
-    margin-bottom: var(--space-2);
+	margin-bottom: var(--space-2);
 }
-
 
 details {
-    margin-top: var(--space-0);
+	margin-top: var(--space-0);
 }
-
 
 summary {
-    display: flex;
-    align-items: center;
+	display: flex;
+	align-items: center;
 
-    min-height: 44px;
+	min-height: 44px;
 
-    cursor: pointer;
+	cursor: pointer;
 
-    color: var(--color-accent);
-    font-weight: 500;
+	color: var(--color-accent);
+	font-weight: 500;
 }
-
 
 summary:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 2px;
+	outline: 3px solid var(--color-accent);
+	outline-offset: 2px;
 }
-
 
 details p {
-    margin: var(--space-0) 0 0;
+	margin: var(--space-0) 0 0;
 
-    font-weight: 700;
-    color: var(--color-neutral-900);
+	font-weight: 700;
+	color: var(--color-neutral-900);
 }
-
 
 /* --------------------
    About page
 -------------------- */
 
 .about-title::before {
-    content: "★";
+	content: '★';
 
-    color: var(--color-accent);
+	color: var(--color-accent);
 
-    margin-right: var(--space-1);
+	margin-right: var(--space-1);
 }
-
 
 .profile-image {
-    display: block;
+	display: block;
 
-    width: 160px;
-    height: 160px;
+	width: 160px;
+	height: 160px;
 
-    object-fit: cover;
+	object-fit: cover;
 
-    border-radius: 50%;
+	border-radius: 50%;
 
-    margin-bottom: var(--space-2);
+	margin-bottom: var(--space-2);
 }
-
 
 /* --------------------
    Footer
 -------------------- */
 
 footer {
-    margin-top: var(--space-4);
+	margin-top: var(--space-4);
 }
-
 
 /* --------------------
    Mobile
 -------------------- */
 
 @media (max-width: 768px) {
+	body {
+		padding: var(--space-1);
+		font-size: 0.95rem;
+	}
 
-    body {
-        padding: var(--space-1);
-        font-size: 0.95rem;
-    }
+	header {
+		flex-direction: column;
+		align-items: stretch;
 
+		gap: var(--space-1);
 
-    header {
-        flex-direction: column;
-        align-items: stretch;
+		margin-bottom: var(--space-3);
+	}
 
-        gap: var(--space-1);
+	header > p {
+		font-size: var(--text-base);
+	}
 
-        margin-bottom: var(--space-3);
-    }
+	nav ul {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
 
+		gap: var(--space-0);
+	}
 
-    header > p {
-        font-size: var(--text-base);
-    }
+	nav a {
+		display: flex;
+		justify-content: center;
+		align-items: center;
 
+		min-height: 44px;
 
-    nav ul {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
+		font-size: 0.8rem;
+	}
 
-        gap: var(--space-0);
-    }
+	h1 {
+		font-size: var(--text-lg);
+		line-height: 1.2;
+	}
 
+	h2 {
+		font-size: var(--text-base);
+		line-height: 1.25;
+	}
 
-    nav a {
-        display: flex;
-        justify-content: center;
-        align-items: center;
+	section {
+		margin-block: var(--space-3);
+	}
 
-        min-height: 44px;
+	.clue-number {
+		top: 0.1rem;
+		left: 0.1rem;
 
-        font-size: 0.8rem;
-    }
+		font-size: 0.7rem;
+	}
 
+	.cell input {
+		font-size: var(--text-lg);
+	}
 
-    h1 {
-        font-size: var(--text-lg);
-        line-height: 1.2;
-    }
+	.clues {
+		grid-template-columns: 1fr;
 
+		gap: var(--space-3);
+	}
 
-    h2 {
-        font-size: var(--text-base);
-        line-height: 1.25;
-    }
+	.profile-image {
+		width: 120px;
+		height: 120px;
+	}
 
-
-    section {
-        margin-block: var(--space-3);
-    }
-
-
-    .clue-number {
-        top: 0.1rem;
-        left: 0.1rem;
-
-        font-size: 0.7rem;
-    }
-
-
-    .cell input {
-        font-size: var(--text-lg);
-    }
-
-
-    .clues {
-        grid-template-columns: 1fr;
-
-        gap: var(--space-3);
-    }
-
-
-    .profile-image {
-        width: 120px;
-        height: 120px;
-    }
-
-
-    main a {
-        overflow-wrap: anywhere;
-    }
-
+	main a {
+		overflow-wrap: anywhere;
+	}
 }
