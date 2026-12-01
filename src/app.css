@@ -192,6 +192,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid #5b3df5; outline-
 .game-message span { margin-right: 0.55rem; color: #394c68; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .board-legend { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .board-legend span { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.55rem; border: 1px solid #d7e0eb; border-radius: 999px; background: white; font-size: 0.9rem; }
+.board-legend .legend-ship { border-color: #9baabd; background: #cbd5e1; color: #18283b; }
+.board-legend .legend-hit { border-color: #dba99f; background: #fde0dc; color: #772000; }
+.board-legend .legend-miss { border-color: #a8bfd0; background: #e4edf3; color: #163b54; }
+.board-legend .legend-sunk { border-color: #c9ad50; background: #fff0b7; color: #4a3100; }
 .placement-area { margin: 1.5rem 0; padding: 1rem; border: 2px solid #244365; border-radius: 0.75rem; }
 .ship-palette { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
 .ship-palette button[aria-pressed="true"] { outline: 3px solid #5b3df5; outline-offset: 2px; }
@@ -200,8 +204,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid #5b3df5; outline-
 .boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .boards section { min-width: 0; margin: 0; padding: 0.75rem; border: 1px solid #cbd6e3; border-radius: 0.8rem; background: white; }
 .boards section h2 { margin: 0 0 0.55rem; }
-.battle-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); width: 100%; max-width: clamp(260px, calc(100dvh - 460px), 440px); gap: 2px; }
-.battle-grid > span, .battle-grid > button {
+.battle-grid { display: grid; grid-template-columns: 1.55rem repeat(10, minmax(0, 1fr)); width: 100%; max-width: clamp(260px, calc(100dvh - 460px), 440px); gap: 2px; }
+.battle-grid > .coordinate-label { display: grid; place-items: center; min-width: 0; color: #334766; font-size: 0.8rem; font-weight: 700; line-height: 1; }
+.battle-grid > span:not(.coordinate-label), .battle-grid > button {
 	display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0;
 	border: 1px solid #344563; border-radius: 0.2rem; background: #e8f2fb;
 	font-size: 1.1rem; font-weight: 700;
@@ -477,4 +482,6 @@ footer {
 	.account-chip { max-width: min(68vw, 18rem); }
 	.game-overview { padding: 0.75rem; }
 	.board-legend span { font-size: 0.82rem; }
+	.boards section, .placement-area { overflow-x: auto; }
+	.battle-grid { min-width: 320px; }
 }

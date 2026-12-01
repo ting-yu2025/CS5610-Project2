@@ -2,7 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { FLEET, isGameComplete, isValidShot } from '@ting-yu/arcade-core';
+	import { FLEET, getSunkShips, isGameComplete, isValidShot } from '@ting-yu/arcade-core';
 	import { tick } from 'svelte';
 	let { data, form } = $props();
 	let busy = $state(false);
@@ -14,6 +14,7 @@
 	let placeY = $state(0);
 	let placementForm = $state<HTMLFormElement>();
 	const fleetEntries = Object.entries(FLEET);
+	const columns = 'ABCDEFGHIJ'.split('');
 	$effect(() => {
 		if (data.game?.placementMode === 'manual' && data.game.placedShips?.includes(selectedShip)) {
 			selectedShip = Object.keys(FLEET).find((ship) => !data.game.placedShips.includes(ship)) || selectedShip;
@@ -119,8 +120,8 @@
 					{#if game.ownBoard && isGameComplete(game.ownBoard)}<p class="game-message">All of your ships were sunk.</p>{/if}
 				{/if}
 				<div class="board-legend" aria-label="Board symbols">
-					<span><b aria-hidden="true">■</b> ship</span><span><b aria-hidden="true">✕</b> hit</span>
-					<span><b aria-hidden="true">○</b> miss</span><span><b aria-hidden="true">⚑</b> sunk ship</span>
+					<span class="legend-ship"><b aria-hidden="true">■</b> ship</span><span class="legend-hit"><b aria-hidden="true">✕</b> hit</span>
+					<span class="legend-miss"><b aria-hidden="true">○</b> miss</span><span class="legend-sunk"><b aria-hidden="true">⚑</b> sunk ship</span>
 				</div>
 			</div>
 		</section>
@@ -145,7 +146,10 @@
 					<input type="hidden" name="x" value={placeX} />
 					<input type="hidden" name="y" value={placeY} />
 					<div class="battle-grid placement-grid" role="grid" aria-label="Your placement board">
+						<span class="coordinate-label" aria-hidden="true"></span>
+						{#each columns as column}<span class="coordinate-label" aria-hidden="true">{column}</span>{/each}
 						{#each game.ownBoard as row, y}
+							<span class="coordinate-label" aria-hidden="true">{y + 1}</span>
 							{#each row as cell, x}
 								<button type="button" class:ship={cell.ship !== null} disabled={busy || cell.ship !== null}
 									aria-label={`${String.fromCharCode(65 + x)}${y + 1}: ${cell.ship || 'empty'}. Place ${selectedShip}`}
@@ -163,9 +167,13 @@
 				<section>
 					<h2>Your fleet</h2>
 					<div class="battle-grid" role="grid" aria-label="Your fleet">
+						<span class="coordinate-label" aria-hidden="true"></span>
+						{#each columns as column}<span class="coordinate-label" aria-hidden="true">{column}</span>{/each}
 						{#each game.ownBoard as row, y}
+							<span class="coordinate-label" aria-hidden="true">{y + 1}</span>
 							{#each row as cell, x}
 								<span class:hit={cell.shot === 'hit'} class:miss={cell.shot === 'miss'} class:ship={cell.ship !== null}
+									class:sunk={cell.shot === 'hit' && cell.ship !== null && game.ownSunkShips?.includes(cell.ship)}
 									class:recent={game.recentShots?.some((shot: RecentShot) => shot.targetRole === game.yourRole && shot.x === x && shot.y === y)}
 									role="gridcell" aria-label={cellLabel(cell, x, y, true, game.ownSunkShips)}>{mark(cell, true, game.ownSunkShips)}</span>
 							{/each}
@@ -175,7 +183,10 @@
 				<section>
 					<h2>Enemy waters</h2>
 					<form method="POST" action="?/shoot" class="battle-grid" aria-label="Enemy waters" use:enhance={() => { busy = true; return async ({ update }) => { await update(); busy = false; }; }}>
+						<span class="coordinate-label" aria-hidden="true"></span>
+						{#each columns as column}<span class="coordinate-label" aria-hidden="true">{column}</span>{/each}
 						{#each game.opponentBoard as row, y}
+							<span class="coordinate-label" aria-hidden="true">{y + 1}</span>
 							{#each row as cell, x}
 								<button type="submit" name="target" value={`${x},${y}`}
 									class:hit={cell.shot === 'hit'} class:miss={cell.shot === 'miss'} class:sunk={cell.ship !== null}
@@ -192,14 +203,19 @@
 		{:else if game.status === 'finished' && game.boards}
 			<div class="boards">
 				{#each [1, 2] as player}
+					{@const sunkShips = getSunkShips(game.boards[`player${player}`])}
 					<section>
 						<h2>{player === 1 ? game.player1.username : game.player2.username}'s fleet</h2>
 						<div class="battle-grid" role="grid" aria-label={`${player === 1 ? game.player1.username : game.player2.username}'s fleet`}>
+							<span class="coordinate-label" aria-hidden="true"></span>
+							{#each columns as column}<span class="coordinate-label" aria-hidden="true">{column}</span>{/each}
 							{#each game.boards[`player${player}`] as row, y}
+								<span class="coordinate-label" aria-hidden="true">{y + 1}</span>
 								{#each row as cell, x}
 									<span class:hit={cell.shot === 'hit'} class:miss={cell.shot === 'miss'} class:ship={cell.ship !== null}
+										class:sunk={cell.shot === 'hit' && cell.ship !== null && sunkShips.includes(cell.ship)}
 										class:recent={game.lastShot?.targetRole === player && game.lastShot?.x === x && game.lastShot?.y === y}
-										role="gridcell" aria-label={cellLabel(cell, x, y, true, null)}>{mark(cell, true, null)}</span>
+										role="gridcell" aria-label={cellLabel(cell, x, y, true, sunkShips)}>{mark(cell, true, sunkShips)}</span>
 								{/each}
 							{/each}
 						</div>
