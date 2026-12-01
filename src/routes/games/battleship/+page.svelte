@@ -4,6 +4,10 @@
 	let busy = $state(false);
 </script>
 
+<svelte:head>
+	<title>Battleship games | Ting-Yu's Arcade</title>
+</svelte:head>
+
 <main>
 	<h1>Battleship</h1>
 	<p>Play against another person or challenge the AI. Game pages check for updates every 15 seconds.</p>

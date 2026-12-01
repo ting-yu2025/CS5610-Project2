@@ -82,6 +82,10 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Battleship game | Ting-Yu's Arcade</title>
+</svelte:head>
+
 <main>
 	<p><a href="/games/battleship/">← All games</a></p>
 	<h1>Battleship game</h1>
