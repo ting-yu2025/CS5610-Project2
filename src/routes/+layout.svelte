@@ -5,7 +5,10 @@
 	import { highScoreState } from '#lib/state/highScore.svelte.ts';
 	import type { Snippet } from 'svelte';
 
-	let { children }: { children: Snippet } = $props();
+	let { children, data }: { children: Snippet; data: {
+		user: { id: string; email: string; username: string } | null;
+		apiUnavailable?: boolean;
+	} } = $props();
 
 	onMount(() => {
 		const savedHighScore = localStorage.getItem('2048-high-score');
@@ -28,9 +31,21 @@
 			<li><a href="/about/">About</a></li>
 			<li><a href="/contact/">Contact</a></li>
 			<li><a href="/2048/">2048</a></li>
+			<li><a href="/games/battleship/">Battleship</a></li>
+			{#if data.user}
+				<li><span>Hi, {data.user.username}</span></li>
+				<li><form method="POST" action="/logout"><button type="submit">Log out</button></form></li>
+			{:else}
+				<li><a href="/login/">Log in</a></li>
+				<li><a href="/register/">Register</a></li>
+			{/if}
 		</ul>
 	</nav>
 </header>
+
+{#if data.apiUnavailable}
+	<p role="alert">Battleship service is temporarily unavailable.</p>
+{/if}
 
 {@render children()}
 <footer>

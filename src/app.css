@@ -112,6 +112,50 @@ nav a[aria-current='page'] {
 	text-decoration-thickness: 3px;
 }
 
+nav form { margin: 0; }
+
+button {
+	cursor: pointer;
+	font: inherit;
+	border: 1px solid #333;
+	border-radius: 0.35rem;
+	padding: 0.4rem 0.7rem;
+	background: #f0edff;
+	color: #21116f;
+}
+
+button:disabled { cursor: default; opacity: 0.8; }
+button:focus-visible, input:focus-visible { outline: 3px solid #5b3df5; outline-offset: 2px; }
+
+.account-form { display: grid; gap: 1rem; max-width: 24rem; }
+.account-form label { display: grid; gap: 0.3rem; }
+.account-form input { font: inherit; padding: 0.5rem; border: 1px solid #555; border-radius: 0.3rem; }
+.game-list { display: grid; gap: 0.75rem; padding-left: 1.5rem; }
+.game-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
+.boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem; }
+.boards section { overflow-x: auto; }
+.battle-grid { display: grid; grid-template-columns: repeat(10, minmax(32px, 1fr)); width: max(100%, 320px); max-width: 440px; gap: 2px; }
+.battle-grid > span, .battle-grid > button {
+	display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0;
+	border: 1px solid #344563; border-radius: 0.2rem; background: #e8f2fb;
+	font-size: 1.1rem; font-weight: 700;
+}
+.battle-grid .ship { background: #cbd5e1; }
+.battle-grid .hit { background: #fde0dc; color: #772000; }
+.battle-grid .miss { background: #e4edf3; color: #163b54; }
+.battle-grid .sunk { background: #fff0b7; color: #4a3100; }
+.battle-grid > button:not(:disabled):hover { background: #c9e1fb; }
+.battle-grid .recent { animation: shot-reveal 0.6s ease-out; }
+@keyframes shot-reveal {
+	0% { transform: scale(0.55); opacity: 0.25; }
+	70% { transform: scale(1.12); opacity: 1; }
+	100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.battle-grid .recent { animation: none; }
+}
+
 /* --------------------
    Tappable Links
 -------------------- */
