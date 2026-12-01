@@ -3,15 +3,24 @@ import { apiJson } from '#lib/server/api.js';
 
 export async function load(event) {
   let result;
+  let finishedResult;
   try {
-    result = await apiJson(event, '/api/games');
+    [result, finishedResult] = await Promise.all([
+      apiJson(event, '/api/games'), apiJson(event, '/api/games/finished')
+    ]);
   } catch {
-    return { waiting: [], mine: [], loadError: 'Could not reach the Battleship service.' };
+    return { waiting: [], mine: [], finished: [], loggedIn: false,
+      loadError: 'Could not reach the Battleship service.' };
   }
-  if (result.status === 401) redirect(303, '/login/');
-  return result.status === 200
-    ? { ...result.body, loadError: null }
-    : { waiting: [], mine: [], loadError: result.body.error || 'Could not load games.' };
+  const loggedIn = result.status === 200;
+  return {
+    waiting: loggedIn ? result.body.waiting : [],
+    mine: loggedIn ? result.body.mine : [],
+    finished: finishedResult.status === 200 ? finishedResult.body.finished : [],
+    loggedIn,
+    loadError: finishedResult.status !== 200 ? finishedResult.body.error || 'Could not load finished games.'
+      : !loggedIn && result.status !== 401 ? result.body.error || 'Could not load games.' : null
+  };
 }
 
 export const actions = {

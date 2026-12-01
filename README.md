@@ -43,6 +43,7 @@ npm run build
 ## Project 3 Battleship
 
 The Battleship pages use SvelteKit server loads and form actions. Browser code never calls the Hono API directly. The server stores the API session token in an HttpOnly cookie.
+Signed-out visitors can open Battleship from the navigation and browse a public list of completed games. Waiting and active games remain private, and only finished games reveal both boards.
 
 The live app is at [ting-yu-arcade.onrender.com](https://ting-yu-arcade.onrender.com/), and the API health check is at [ting-yu-arcade-api.onrender.com/health](https://ting-yu-arcade-api.onrender.com/health).
 

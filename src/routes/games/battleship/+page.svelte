@@ -13,6 +13,7 @@
 	<p>Play against another person or challenge the AI. Game pages check for updates every 15 seconds.</p>
 	{#if data.loadError}<p role="alert">{data.loadError}</p>{/if}
 	{#if form?.message}<p role="alert">{form.message}</p>{/if}
+	{#if data.loggedIn}
 	<form method="POST" action="?/create" use:enhance={() => { busy = true; return async ({ update }) => { await update(); busy = false; }; }}>
 		<button type="submit" name="placementMode" value="random" disabled={busy}>{busy ? 'Creating…' : 'Create a game'}</button>
 		<button type="submit" name="placementMode" value="manual" disabled={busy}>{busy ? 'Creating…' : 'Create game with manual placement'}</button>
@@ -58,6 +59,27 @@
 					</li>
 					{/each}
 				</ul>
+		{/if}
+	</section>
+	{:else}
+		<p><a href="/login">Log in</a> to create or join a game. You can browse completed games below without logging in.</p>
+	{/if}
+
+	<section>
+		<h2>Completed games</h2>
+		{#if data.finished.length === 0}
+			<p>No completed games yet.</p>
+		{:else}
+			<ul class="game-list">
+				{#each data.finished as game}
+					<li>
+						{#if game.player1.icon}<img src={game.player1.icon} alt="" class="user-icon" width="50" height="50" />{/if}
+						{#if game.player2?.icon}<img src={game.player2.icon} alt="" class="user-icon" width="50" height="50" />{/if}
+						<a href={`/games/battleship/${game.id}`}>{game.player1.username} vs {game.player2?.username || 'unknown'} — winner: {game.winnerId === game.player1.id ? game.player1.username : game.player2?.username || 'unknown'}</a>
+						<span>(game {game.id.slice(-6)})</span>
+					</li>
+				{/each}
+			</ul>
 		{/if}
 	</section>
 </main>
