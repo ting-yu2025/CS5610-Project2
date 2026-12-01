@@ -22,9 +22,25 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<header>
-	<p>Ting-Yu's Arcade</p>
-	<nav>
+<header class="site-header">
+	<a class="site-brand" href="/">Ting-Yu's Arcade</a>
+	<div class="site-account">
+		{#if data.user}
+			<div class="account-chip">
+				{#if data.user.icon}
+					<img src={data.user.icon} alt="" class="user-icon" width="50" height="50" />
+				{:else}
+					<span class="account-initial" aria-hidden="true">{data.user.username.charAt(0).toUpperCase()}</span>
+				{/if}
+				<span class="account-name"><small>Signed in as</small><strong title={data.user.username}>{data.user.username}</strong></span>
+			</div>
+			<form method="POST" action="/logout"><button type="submit">Log out</button></form>
+		{:else}
+			<a href="/login/">Log in</a>
+			<a href="/register/">Register</a>
+		{/if}
+	</div>
+	<nav aria-label="Primary navigation">
 		<ul>
 			<li><a href="/">Home</a></li>
 			<li><a href="/game/">Game</a></li>
@@ -32,14 +48,6 @@
 			<li><a href="/contact/">Contact</a></li>
 			<li><a href="/2048/">2048</a></li>
 			<li><a href="/games/battleship/">Battleship</a></li>
-			{#if data.user}
-				{#if data.user.icon}<li><img src={data.user.icon} alt="" class="user-icon" width="50" height="50" /></li>{/if}
-				<li><span>Hi, {data.user.username}</span></li>
-				<li><form method="POST" action="/logout"><button type="submit">Log out</button></form></li>
-			{:else}
-				<li><a href="/login/">Log in</a></li>
-				<li><a href="/register/">Register</a></li>
-			{/if}
 		</ul>
 	</nav>
 </header>

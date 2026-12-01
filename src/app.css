@@ -51,68 +51,113 @@ footer {
    Header / Navigation
 -------------------- */
 
-header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	flex-wrap: wrap;
 
-	gap: var(--space-2);
+.site-header {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas: 'brand account' 'nav nav';
+	align-items: center;
+	gap: 0.75rem 1rem;
+	max-width: 76rem;
 
 	position: sticky;
 	top: 0;
 	z-index: 10;
 
 	background-color: var(--color-background);
-
-	margin-bottom: var(--space-4);
-	padding-block: var(--space-2);
+	margin-bottom: var(--space-2);
+	padding-block: 0.75rem;
 }
 
-header > p {
-	margin: 0;
+.site-brand {
+	grid-area: brand;
+	width: fit-content;
+	color: #172e52;
+	font-size: 1.15rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.site-account {
+	grid-area: account;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	min-width: 0;
+}
+
+.site-account form { margin: 0; }
+.site-account > a { min-height: 44px; display: inline-flex; align-items: center; }
+.account-chip {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	min-width: 0;
+	max-width: min(60vw, 18rem);
+	padding: 0.3rem 0.65rem 0.3rem 0.3rem;
+	border: 1px solid #a8bbd8;
+	border-radius: 999px;
+	background: #edf3ff;
+}
+.account-initial {
+	display: grid;
+	place-items: center;
+	flex: 0 0 50px;
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	background: #244365;
+	color: white;
 	font-weight: 700;
 }
+.account-name { min-width: 0; line-height: 1.2; }
+.account-name small { display: block; color: #394c68; font-size: 0.75rem; }
+.account-name strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-nav ul {
+.site-header nav {
+	grid-area: nav;
+	min-width: 0;
+	border-top: 1px solid #d7e0eb;
+	padding-top: 0.35rem;
+}
+
+.site-header nav ul {
 	list-style: none;
-
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--space-2);
+	gap: 0.25rem 0.55rem;
 
 	padding: 0;
 	margin: 0;
 }
 
-nav a {
+.site-header nav a {
 	display: inline-flex;
 	align-items: center;
-
 	min-height: 44px;
-
+	padding: 0.3rem 0.55rem;
+	border-radius: 0.4rem;
 	color: var(--color-accent);
-
 	text-underline-offset: 0.2em;
-
 	transition: text-decoration-thickness 0.2s ease;
 }
 
-nav a:hover {
+.site-header nav a:hover {
 	text-decoration-thickness: 3px;
+	background: #f0edff;
 }
 
-nav a:focus-visible {
+.site-header nav a:focus-visible, .site-brand:focus-visible {
 	outline: 3px solid var(--color-accent);
 	outline-offset: 2px;
 }
 
-nav a[aria-current='page'] {
+.site-header nav a[aria-current='page'] {
 	font-weight: 700;
 	text-decoration-thickness: 3px;
 }
-
-nav form { margin: 0; }
 
 button {
 	cursor: pointer;
@@ -133,15 +178,29 @@ button:focus-visible, input:focus-visible { outline: 3px solid #5b3df5; outline-
 .game-list { display: grid; gap: 0.75rem; padding-left: 1.5rem; }
 .game-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .user-icon { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; border: 2px solid #244365; }
-.player-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+.battleship-page { max-width: 76rem; }
+.battleship-page > p:first-child { margin: 0 0 0.35rem; }
+.battleship-page > h1 { margin: 0 0 0.25rem; }
+.game-overview { margin: 0 0 0.75rem; padding: 0.75rem 1rem; border: 1px solid #bfcede; border-radius: 0.8rem; background: #f5f8fc; }
+.overview-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; }
+.player-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; min-width: 0; }
+.player-tag { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; overflow-wrap: anywhere; }
+.versus { color: #52627b; font-weight: 700; }
+.turn-badge { margin: 0; padding: 0.45rem 0.7rem; border: 1px solid #79a68a; border-radius: 0.55rem; background: #e8f4ec; color: #173e2a; font-weight: 700; }
+.overview-details { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 1rem; margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px solid #d7e0eb; }
+.game-message { margin: 0; }
+.game-message span { margin-right: 0.55rem; color: #394c68; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.board-legend { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.board-legend span { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.55rem; border: 1px solid #d7e0eb; border-radius: 999px; background: white; font-size: 0.9rem; }
 .placement-area { margin: 1.5rem 0; padding: 1rem; border: 2px solid #244365; border-radius: 0.75rem; }
 .ship-palette { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
 .ship-palette button[aria-pressed="true"] { outline: 3px solid #5b3df5; outline-offset: 2px; }
 .placement-grid { margin-top: 1rem; }
 
-.boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem; }
-.boards section { overflow-x: auto; }
-.battle-grid { display: grid; grid-template-columns: repeat(10, minmax(32px, 1fr)); width: max(100%, 320px); max-width: 440px; gap: 2px; }
+.boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.boards section { min-width: 0; margin: 0; padding: 0.75rem; border: 1px solid #cbd6e3; border-radius: 0.8rem; background: white; }
+.boards section h2 { margin: 0 0 0.55rem; }
+.battle-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); width: 100%; max-width: clamp(260px, calc(100dvh - 460px), 440px); gap: 2px; }
 .battle-grid > span, .battle-grid > button {
 	display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0;
 	border: 1px solid #344563; border-radius: 0.2rem; background: #e8f2fb;
@@ -365,36 +424,6 @@ footer {
 		font-size: 0.95rem;
 	}
 
-	header {
-		flex-direction: column;
-		align-items: stretch;
-
-		gap: var(--space-1);
-
-		margin-bottom: var(--space-3);
-	}
-
-	header > p {
-		font-size: var(--text-base);
-	}
-
-	nav ul {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-
-		gap: var(--space-0);
-	}
-
-	nav a {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-
-		min-height: 44px;
-
-		font-size: 0.8rem;
-	}
-
 	h1 {
 		font-size: var(--text-lg);
 		line-height: 1.2;
@@ -434,4 +463,18 @@ footer {
 	main a {
 		overflow-wrap: anywhere;
 	}
+}
+
+@media (max-width: 700px) {
+	.boards { grid-template-columns: 1fr; }
+	.boards section { padding: 0.75rem; }
+	.battle-grid { max-width: 440px; }
+}
+
+@media (max-width: 520px) {
+	.site-header { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'account' 'nav'; }
+	.site-account { justify-content: flex-start; }
+	.account-chip { max-width: min(68vw, 18rem); }
+	.game-overview { padding: 0.75rem; }
+	.board-legend span { font-size: 0.82rem; }
 }

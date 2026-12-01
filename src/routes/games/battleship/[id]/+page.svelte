@@ -86,36 +86,44 @@
 	<title>Battleship game | Ting-Yu's Arcade</title>
 </svelte:head>
 
-<main>
+<main class="battleship-page">
 	<p><a href="/games/battleship/">← All games</a></p>
 	<h1>Battleship game</h1>
 	{#if data.loadError}
 		<p role="alert">{data.loadError} {#if data.loadError === 'Authentication required'}<a href="/login/">Log in</a>{/if}</p>
 	{:else if data.game}
 		{@const game = data.game}
-		<div class="player-icons">
-			{#if game.player1.icon}<img src={game.player1.icon} alt="" class="user-icon" width="50" height="50" />{/if}
-			<span>{game.player1.username}</span><span>vs</span>
-			{#if game.player2?.icon}<img src={game.player2.icon} alt="" class="user-icon" width="50" height="50" />{/if}
-			<span>{game.player2?.username || 'waiting for a second player'}</span>
-		</div>
-		{#if game.status === 'waiting'}
-			<p role="status">Waiting for another player. {game.placementMode === 'manual' ? 'You can place your ships now.' : ''} This page checks for updates every 15 seconds.</p>
-		{:else if game.status === 'placing'}
-			<p role="status">{game.placedShips?.length === 5 ? 'Your fleet is ready. Waiting for the other player to place ships.' : 'Place all five ships to begin.'}</p>
-		{:else if game.status === 'finished'}
-			<p role="status">{game.yourRole ? (game.winnerId === (game.yourRole === 1 ? game.player1.id : game.player2?.id) ? 'You won!' : 'You lost.') : `Winner: ${game.winnerId === game.player1.id ? game.player1.username : game.player2.username}`}</p>
-			{#if game.ownBoard && isGameComplete(game.ownBoard)}<p>All of your ships were sunk.</p>{/if}
-		{:else}
-			<p role="status">{game.turn === game.yourRole ? 'Your turn.' : 'Opponent’s turn. This page checks for updates every 15 seconds.'}</p>
-		{/if}
-		{#if form?.message}<p role="status">{form.message}</p>{/if}
-		{#if pollError}<p role="status">{pollError}</p>{/if}
-			{#if busy}<p role="status">Firing…</p>{/if}
-		{#if game.status === 'finished'}
-			<p>This game is finished. To start a new game, use All games above.</p>
-		{/if}
-		<p class="board-legend">■ ship · ✕ hit · ○ miss · ⚑ sunk ship</p>
+		<section class="game-overview" aria-label="Game overview">
+			<div class="overview-top">
+				<div class="player-icons">
+					<span class="player-tag">{#if game.player1.icon}<img src={game.player1.icon} alt="" class="user-icon" width="50" height="50" />{/if}<strong>{game.player1.username}</strong></span>
+					<span class="versus">vs</span>
+					<span class="player-tag">{#if game.player2?.icon}<img src={game.player2.icon} alt="" class="user-icon" width="50" height="50" />{/if}<strong>{game.player2?.username || 'Waiting for player'}</strong></span>
+				</div>
+				{#if game.status === 'waiting'}
+					<p class="turn-badge" role="status">Waiting for another player. {game.placementMode === 'manual' ? 'You can place your ships now.' : ''} This page checks for updates every 15 seconds.</p>
+				{:else if game.status === 'placing'}
+					<p class="turn-badge" role="status">{game.placedShips?.length === 5 ? 'Your fleet is ready. Waiting for the other player to place ships.' : 'Place all five ships to begin.'}</p>
+				{:else if game.status === 'finished'}
+					<p class="turn-badge" role="status">{game.yourRole ? (game.winnerId === (game.yourRole === 1 ? game.player1.id : game.player2?.id) ? 'You won!' : 'You lost.') : `Winner: ${game.winnerId === game.player1.id ? game.player1.username : game.player2.username}`}</p>
+				{:else}
+					<p class="turn-badge" role="status">{game.turn === game.yourRole ? 'Your turn.' : 'Opponent’s turn. This page checks for updates every 15 seconds.'}</p>
+				{/if}
+			</div>
+			<div class="overview-details">
+				{#if form?.message}<p class="game-message" role="status"><span>Last action</span>{form.message}</p>{/if}
+				{#if pollError}<p class="game-message" role="status">{pollError}</p>{/if}
+				{#if busy}<p class="game-message" role="status">Firing…</p>{/if}
+				{#if game.status === 'finished'}
+					<p class="game-message">This game is finished. To start a new game, use All games above.</p>
+					{#if game.ownBoard && isGameComplete(game.ownBoard)}<p class="game-message">All of your ships were sunk.</p>{/if}
+				{/if}
+				<div class="board-legend" aria-label="Board symbols">
+					<span><b aria-hidden="true">■</b> ship</span><span><b aria-hidden="true">✕</b> hit</span>
+					<span><b aria-hidden="true">○</b> miss</span><span><b aria-hidden="true">⚑</b> sunk ship</span>
+				</div>
+			</div>
+		</section>
 		{#if game.placementMode === 'manual' && game.yourRole && ['waiting', 'placing'].includes(game.status) && game.placedShips?.length < 5}
 			<section class="placement-area" aria-label="Place your ships">
 				<h2>Place your fleet</h2>
