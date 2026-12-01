@@ -145,7 +145,7 @@
 					<input type="hidden" name="ship" value={selectedShip} />
 					<input type="hidden" name="x" value={placeX} />
 					<input type="hidden" name="y" value={placeY} />
-					<div class="battle-grid placement-grid" role="grid" aria-label="Your placement board">
+					<div class="battle-grid placement-grid" role="group" aria-label="Your placement board">
 						<span class="coordinate-label" aria-hidden="true"></span>
 						{#each columns as column}<span class="coordinate-label" aria-hidden="true">{column}</span>{/each}
 						{#each game.ownBoard as row, y}
@@ -166,7 +166,7 @@
 			<div class="boards">
 				<section>
 					<h2>Your fleet</h2>
-					<div class="battle-grid" role="grid" aria-label="Your fleet">
+					<div class="battle-grid" role="group" aria-label="Your fleet">
 						<span class="coordinate-label" aria-hidden="true"></span>
 						{#each columns as column}<span class="coordinate-label" aria-hidden="true">{column}</span>{/each}
 						{#each game.ownBoard as row, y}
@@ -175,7 +175,7 @@
 								<span class:hit={cell.shot === 'hit'} class:miss={cell.shot === 'miss'} class:ship={cell.ship !== null}
 									class:sunk={cell.shot === 'hit' && cell.ship !== null && game.ownSunkShips?.includes(cell.ship)}
 									class:recent={game.recentShots?.some((shot: RecentShot) => shot.targetRole === game.yourRole && shot.x === x && shot.y === y)}
-									role="gridcell" aria-label={cellLabel(cell, x, y, true, game.ownSunkShips)}>{mark(cell, true, game.ownSunkShips)}</span>
+									role="img" aria-label={cellLabel(cell, x, y, true, game.ownSunkShips)}>{mark(cell, true, game.ownSunkShips)}</span>
 							{/each}
 						{/each}
 					</div>
@@ -206,7 +206,7 @@
 					{@const sunkShips = getSunkShips(game.boards[`player${player}`])}
 					<section>
 						<h2>{player === 1 ? game.player1.username : game.player2.username}'s fleet</h2>
-						<div class="battle-grid" role="grid" aria-label={`${player === 1 ? game.player1.username : game.player2.username}'s fleet`}>
+						<div class="battle-grid" role="group" aria-label={`${player === 1 ? game.player1.username : game.player2.username}'s fleet`}>
 							<span class="coordinate-label" aria-hidden="true"></span>
 							{#each columns as column}<span class="coordinate-label" aria-hidden="true">{column}</span>{/each}
 							{#each game.boards[`player${player}`] as row, y}
@@ -215,7 +215,7 @@
 									<span class:hit={cell.shot === 'hit'} class:miss={cell.shot === 'miss'} class:ship={cell.ship !== null}
 										class:sunk={cell.shot === 'hit' && cell.ship !== null && sunkShips.includes(cell.ship)}
 										class:recent={game.lastShot?.targetRole === player && game.lastShot?.x === x && game.lastShot?.y === y}
-										role="gridcell" aria-label={cellLabel(cell, x, y, true, sunkShips)}>{mark(cell, true, sunkShips)}</span>
+									role="img" aria-label={cellLabel(cell, x, y, true, sunkShips)}>{mark(cell, true, sunkShips)}</span>
 								{/each}
 							{/each}
 						</div>
