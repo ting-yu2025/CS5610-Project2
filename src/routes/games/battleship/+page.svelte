@@ -6,11 +6,12 @@
 
 <main>
 	<h1>Battleship</h1>
-	<p>Play against another person. Refresh a game page to see your opponent's latest move.</p>
+	<p>Play against another person or challenge the AI. Game pages check for updates every 15 seconds.</p>
 	{#if data.loadError}<p role="alert">{data.loadError}</p>{/if}
 	{#if form?.message}<p role="alert">{form.message}</p>{/if}
 	<form method="POST" action="?/create" use:enhance={() => { busy = true; return async ({ update }) => { await update(); busy = false; }; }}>
-		<button type="submit" disabled={busy}>{busy ? 'Creating…' : 'Create a game'}</button>
+		<button type="submit" name="placementMode" value="random" disabled={busy}>{busy ? 'Creating…' : 'Create a game'}</button>
+		<button type="submit" name="placementMode" value="manual" disabled={busy}>{busy ? 'Creating…' : 'Create game with manual placement'}</button>
 	</form>
 
 	<section>
@@ -20,7 +21,17 @@
 		{:else}
 			<ul class="game-list">
 				{#each data.mine as game}
-					<li><a href={`/games/battleship/${game.id}`}>Game with {game.opponentUsername || 'waiting for a player'} — {game.status}</a></li>
+						<li>
+							{#if game.player1.icon}<img src={game.player1.icon} alt="" class="user-icon" width="50" height="50" />{/if}
+							{#if game.player2?.icon}<img src={game.player2.icon} alt="" class="user-icon" width="50" height="50" />{/if}
+							<a href={`/games/battleship/${game.id}`}>Game with {game.opponentUsername || 'waiting for a player'} — {game.status}</a>
+							{#if game.status === 'waiting'}
+								<form method="POST" action="?/ai" use:enhance={() => { busy = true; return async ({ update }) => { await update(); busy = false; }; }}>
+									<input type="hidden" name="id" value={game.id} />
+									<button type="submit" disabled={busy}>{busy ? 'Starting…' : 'Challenge AI'}</button>
+								</form>
+							{/if}
+						</li>
 				{/each}
 			</ul>
 		{/if}
@@ -34,6 +45,7 @@
 			<ul class="game-list">
 				{#each data.waiting as game}
 					<li>
+							{#if game.player1.icon}<img src={game.player1.icon} alt="" class="user-icon" width="50" height="50" />{/if}
 						<span>{game.player1.username}'s game</span>
 						<form method="POST" action="?/join" use:enhance={() => { busy = true; return async ({ update }) => { await update(); busy = false; }; }}>
 							<input type="hidden" name="id" value={game.id} />

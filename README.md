@@ -13,6 +13,8 @@ A SvelteKit arcade with Battleship, 2048, and a mini crossword. The Home, About,
 - Save your 2048 game and high score in your browser.
 - Enter an optional seed to repeat tile spawns when you make the same moves.
 - Play the mini crossword.
+- Register with an optional profile image, play Battleship against a person or AI, and place ships by dragging or keyboard selection.
+- See game changes without a full-page refresh through 15-second polling on game pages.
 
 2048 and Battleship game logic comes from the [@ting-yu/arcade-core](https://www.npmjs.com/package/@ting-yu/arcade-core) package. Battleship's backend is a separate Hono app and MongoDB database.
 
@@ -36,10 +38,13 @@ npm run build
 
 - [Arcade app](https://github.com/ting-yu2025/CS5610-Project2)
 - [Shared game rules](https://github.com/ting-yu2025/arcade-core)
+- [Battleship API](https://github.com/ting-yu2025/ting-yu-arcade-api)
 
 ## Project 3 Battleship
 
 The Battleship pages use SvelteKit server loads and form actions. Browser code never calls the Hono API directly. The server stores the API session token in an HttpOnly cookie.
+
+The live app is at [ting-yu-arcade.onrender.com](https://ting-yu-arcade.onrender.com/), and the API health check is at [ting-yu-arcade-api.onrender.com/health](https://ting-yu-arcade-api.onrender.com/health).
 
 ## Project 3 local setup
 

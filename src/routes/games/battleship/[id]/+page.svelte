@@ -1,9 +1,68 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { isGameComplete, isValidShot } from '@ting-yu/arcade-core';
+	import { invalidateAll } from '$app/navigation';
+	import { onMount } from 'svelte';
+	import { FLEET, isGameComplete, isValidShot } from '@ting-yu/arcade-core';
+	import { tick } from 'svelte';
 	let { data, form } = $props();
 	let busy = $state(false);
+	let checking = $state(false);
+	let pollError = $state('');
+	let selectedShip = $state('carrier');
+	let horizontal = $state(true);
+	let placeX = $state(0);
+	let placeY = $state(0);
+	let placementForm = $state<HTMLFormElement>();
+	const fleetEntries = Object.entries(FLEET);
+	$effect(() => {
+		if (data.game?.placementMode === 'manual' && data.game.placedShips?.includes(selectedShip)) {
+			selectedShip = Object.keys(FLEET).find((ship) => !data.game.placedShips.includes(ship)) || selectedShip;
+		}
+	});
+
+	function startDrag(event: DragEvent, ship: string) {
+		selectedShip = ship;
+		event.dataTransfer?.setData('text/plain', ship);
+	}
+
+	async function placeAt(x: number, y: number, ship = selectedShip) {
+		selectedShip = ship;
+		placeX = x;
+		placeY = y;
+		await tick();
+		placementForm?.requestSubmit();
+	}
+
+	async function dropShip(event: DragEvent, x: number, y: number) {
+		event.preventDefault();
+		const ship = event.dataTransfer?.getData('text/plain') || selectedShip;
+		if (Object.hasOwn(FLEET, ship)) await placeAt(x, y, ship);
+	}
+
+	onMount(() => {
+		let lastSeen = data.game?.updatedAt;
+		const timer = setInterval(async () => {
+			if (!data.game || data.game.status === 'finished' || busy || checking || document.hidden) return;
+			checking = true;
+			try {
+				const response = await fetch(`/games/battleship/${data.game.id}/state`);
+				if (!response.ok) throw new Error('Could not check for game updates.');
+				const state = await response.json();
+				if (state.updatedAt !== lastSeen) {
+					await invalidateAll();
+					lastSeen = state.updatedAt;
+				}
+				pollError = '';
+			} catch {
+				pollError = 'Automatic updates are unavailable. Use Refresh game.';
+			} finally {
+				checking = false;
+			}
+		}, 15_000);
+		return () => clearInterval(timer);
+	});
 	type Cell = { ship: string | null; shot: 'hit' | 'miss' | null };
+	type RecentShot = { targetRole: number; x: number; y: number };
 
 	function mark(cell: Cell, own: boolean, sunkShips: string[] | null) {
 		if (cell.shot === 'miss') return '○';
@@ -30,19 +89,60 @@
 		<p role="alert">{data.loadError} {#if data.loadError === 'Authentication required'}<a href="/login/">Log in</a>{/if}</p>
 	{:else if data.game}
 		{@const game = data.game}
-		<p>Players: {game.player1.username} vs {game.player2?.username || 'waiting for a second player'}</p>
+		<div class="player-icons">
+			{#if game.player1.icon}<img src={game.player1.icon} alt="" class="user-icon" width="50" height="50" />{/if}
+			<span>{game.player1.username}</span><span>vs</span>
+			{#if game.player2?.icon}<img src={game.player2.icon} alt="" class="user-icon" width="50" height="50" />{/if}
+			<span>{game.player2?.username || 'waiting for a second player'}</span>
+		</div>
 		{#if game.status === 'waiting'}
-			<p role="status">Waiting for another player. Refresh to check whether someone joined.</p>
+			<p role="status">Waiting for another player. {game.placementMode === 'manual' ? 'You can place your ships now.' : ''} This page checks for updates every 15 seconds.</p>
+		{:else if game.status === 'placing'}
+			<p role="status">{game.placedShips?.length === 5 ? 'Your fleet is ready. Waiting for the other player to place ships.' : 'Place all five ships to begin.'}</p>
 		{:else if game.status === 'finished'}
 			<p role="status">{game.yourRole ? (game.winnerId === (game.yourRole === 1 ? game.player1.id : game.player2?.id) ? 'You won!' : 'You lost.') : `Winner: ${game.winnerId === game.player1.id ? game.player1.username : game.player2.username}`}</p>
 			{#if game.ownBoard && isGameComplete(game.ownBoard)}<p>All of your ships were sunk.</p>{/if}
 		{:else}
-			<p role="status">{game.turn === game.yourRole ? 'Your turn.' : 'Opponent’s turn. Refresh later to see their move.'}</p>
+			<p role="status">{game.turn === game.yourRole ? 'Your turn.' : 'Opponent’s turn. This page checks for updates every 15 seconds.'}</p>
 		{/if}
 		{#if form?.message}<p role="status">{form.message}</p>{/if}
+		{#if pollError}<p role="status">{pollError}</p>{/if}
 			{#if busy}<p role="status">Firing…</p>{/if}
 		<p><a href={`/games/battleship/${game.id}`}>Refresh game</a></p>
 		<p class="board-legend">■ ship · ✕ hit · ○ miss · ⚑ sunk ship</p>
+		{#if game.placementMode === 'manual' && game.yourRole && ['waiting', 'placing'].includes(game.status) && game.placedShips?.length < 5}
+			<section class="placement-area" aria-label="Place your ships">
+				<h2>Place your fleet</h2>
+				<p>Drag a ship onto an empty square. Select a ship and click a square to place it with a keyboard or touch screen.</p>
+				<form method="POST" action="?/place" bind:this={placementForm}
+					use:enhance={() => { busy = true; return async ({ update }) => { await update(); busy = false; }; }}>
+					<div class="ship-palette" aria-label="Ships to place">
+						{#each fleetEntries as [ship, length]}
+							{#if !game.placedShips.includes(ship)}
+								<button type="button" draggable="true" ondragstart={(event) => startDrag(event, ship)}
+									aria-pressed={selectedShip === ship} onclick={() => selectedShip = ship}>{ship} ({length})</button>
+							{/if}
+						{/each}
+					</div>
+					<label>Direction <select name="horizontal" bind:value={horizontal}>
+						<option value={true}>Horizontal</option><option value={false}>Vertical</option>
+					</select></label>
+					<input type="hidden" name="ship" value={selectedShip} />
+					<input type="hidden" name="x" value={placeX} />
+					<input type="hidden" name="y" value={placeY} />
+					<div class="battle-grid placement-grid" role="grid" aria-label="Your placement board">
+						{#each game.ownBoard as row, y}
+							{#each row as cell, x}
+								<button type="button" class:ship={cell.ship !== null} disabled={busy || cell.ship !== null}
+									aria-label={`${String.fromCharCode(65 + x)}${y + 1}: ${cell.ship || 'empty'}. Place ${selectedShip}`}
+									ondragover={(event) => event.preventDefault()} ondrop={(event) => dropShip(event, x, y)}
+									onclick={() => placeAt(x, y)}>{cell.ship ? '■' : ''}</button>
+							{/each}
+						{/each}
+					</div>
+				</form>
+			</section>
+		{/if}
 
 		{#if game.ownBoard && game.opponentBoard}
 			<div class="boards">
@@ -52,7 +152,7 @@
 						{#each game.ownBoard as row, y}
 							{#each row as cell, x}
 								<span class:hit={cell.shot === 'hit'} class:miss={cell.shot === 'miss'} class:ship={cell.ship !== null}
-									class:recent={game.lastShot?.targetRole === game.yourRole && game.lastShot.x === x && game.lastShot.y === y}
+									class:recent={game.recentShots?.some((shot: RecentShot) => shot.targetRole === game.yourRole && shot.x === x && shot.y === y)}
 									role="gridcell" aria-label={cellLabel(cell, x, y, true, game.ownSunkShips)}>{mark(cell, true, game.ownSunkShips)}</span>
 							{/each}
 						{/each}
@@ -65,7 +165,7 @@
 							{#each row as cell, x}
 								<button type="submit" name="target" value={`${x},${y}`}
 									class:hit={cell.shot === 'hit'} class:miss={cell.shot === 'miss'} class:sunk={cell.ship !== null}
-									class:recent={game.lastShot?.targetRole !== game.yourRole && game.lastShot?.x === x && game.lastShot?.y === y}
+									class:recent={game.recentShots?.some((shot: RecentShot) => shot.targetRole !== game.yourRole && shot.x === x && shot.y === y)}
 									aria-label={`Fire at ${cellLabel(cell, x, y, false, game.opponentSunkShips)}`}
 									disabled={busy || game.status !== 'active' || game.turn !== game.yourRole || !isValidShot(game.opponentBoard, x, y)}>
 									{mark(cell, false, game.opponentSunkShips)}

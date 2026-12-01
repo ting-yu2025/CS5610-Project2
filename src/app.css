@@ -132,6 +132,12 @@ button:focus-visible, input:focus-visible { outline: 3px solid #5b3df5; outline-
 .account-form input { font: inherit; padding: 0.5rem; border: 1px solid #555; border-radius: 0.3rem; }
 .game-list { display: grid; gap: 0.75rem; padding-left: 1.5rem; }
 .game-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.user-icon { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; border: 2px solid #244365; }
+.player-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+.placement-area { margin: 1.5rem 0; padding: 1rem; border: 2px solid #244365; border-radius: 0.75rem; }
+.ship-palette { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.ship-palette button[aria-pressed="true"] { outline: 3px solid #5b3df5; outline-offset: 2px; }
+.placement-grid { margin-top: 1rem; }
 
 .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem; }
 .boards section { overflow-x: auto; }

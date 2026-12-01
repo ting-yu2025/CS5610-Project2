@@ -6,7 +6,7 @@
 	import type { Snippet } from 'svelte';
 
 	let { children, data }: { children: Snippet; data: {
-		user: { id: string; email: string; username: string } | null;
+		user: { id: string; email: string; username: string; icon: string | null } | null;
 		apiUnavailable?: boolean;
 	} } = $props();
 
@@ -33,6 +33,7 @@
 			<li><a href="/2048/">2048</a></li>
 			<li><a href="/games/battleship/">Battleship</a></li>
 			{#if data.user}
+				{#if data.user.icon}<li><img src={data.user.icon} alt="" class="user-icon" width="50" height="50" /></li>{/if}
 				<li><span>Hi, {data.user.username}</span></li>
 				<li><form method="POST" action="/logout"><button type="submit">Log out</button></form></li>
 			{:else}

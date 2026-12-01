@@ -7,11 +7,19 @@ export const actions = {
     const email = String(form.get('email') || '').trim();
     const password = String(form.get('password') || '');
     if (!email || password.length < 8) return fail(400, { message: 'Enter an email and a password of at least 8 characters.' });
+    const image = form.get('icon');
+    let icon = null;
+    if (image instanceof File && image.size > 0) {
+      if (image.size > 100000 || !['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(image.type)) {
+        return fail(400, { message: 'Choose a PNG, JPEG, WebP, or GIF image under 100 KB.' });
+      }
+      icon = `data:${image.type};base64,${Buffer.from(await image.arrayBuffer()).toString('base64')}`;
+    }
     let result;
     try {
       result = await apiJson(event, '/api/auth/signup', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({ email, password, icon })
       });
     } catch {
       return fail(503, { message: 'Registration is temporarily unavailable.' });
