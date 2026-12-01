@@ -8,6 +8,7 @@
 	let busy = $state(false);
 	let checking = $state(false);
 	let pollError = $state('');
+	let checkMessage = $state('');
 	let selectedShip = $state('carrier');
 	let horizontal = $state(true);
 	let placeX = $state(0);
@@ -39,6 +40,23 @@
 		if (Object.hasOwn(FLEET, ship)) await placeAt(x, y, ship);
 	}
 
+	async function checkForUpdates() {
+		if (!data.game || checking) return;
+		const previousUpdate = data.game.updatedAt;
+		checking = true;
+		checkMessage = 'Checking for new moves…';
+		try {
+			await invalidateAll();
+			await tick();
+			checkMessage = data.loadError ? 'Could not load the latest game state.'
+				: data.game?.updatedAt === previousUpdate ? 'No new moves yet.' : 'Game updated.';
+		} catch {
+			checkMessage = 'Could not check for updates. Try again.';
+		} finally {
+			checking = false;
+		}
+	}
+
 	onMount(() => {
 		let lastSeen = data.game?.updatedAt;
 		const timer = setInterval(async () => {
@@ -54,7 +72,7 @@
 				}
 				pollError = '';
 			} catch {
-				pollError = 'Automatic updates are unavailable. Use Refresh game.';
+				pollError = 'Automatic updates are unavailable. Use Check for updates.';
 			} finally {
 				checking = false;
 			}
@@ -111,8 +129,15 @@
 		{/if}
 		{#if form?.message}<p role="status">{form.message}</p>{/if}
 		{#if pollError}<p role="status">{pollError}</p>{/if}
+		{#if checkMessage}<p role="status">{checkMessage}</p>{/if}
 			{#if busy}<p role="status">Firing…</p>{/if}
-		<p><a href={`/games/battleship/${game.id}`}>Refresh game</a></p>
+		{#if game.status === 'finished'}
+			<p>This game is finished. To start a new game, use All games above.</p>
+		{:else}
+			<p><button type="button" onclick={checkForUpdates} disabled={checking}>
+				{checking ? 'Checking…' : 'Check for updates'}
+			</button> This checks the same game for your opponent’s latest move. It does not undo a turn or start a new game.</p>
+		{/if}
 		<p class="board-legend">■ ship · ✕ hit · ○ miss · ⚑ sunk ship</p>
 		{#if game.placementMode === 'manual' && game.yourRole && ['waiting', 'placing'].includes(game.status) && game.placedShips?.length < 5}
 			<section class="placement-area" aria-label="Place your ships">
