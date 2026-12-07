@@ -1,7 +1,7 @@
-import { json } from '@sveltejs/kit';
+import { json, type RequestEvent } from '@sveltejs/kit';
 import { apiJson } from '#lib/server/api.js';
 
-export async function GET(event) {
+export async function GET(event: RequestEvent) {
   let result;
   try {
     result = await apiJson(event, `/api/games/${event.params.id}`);

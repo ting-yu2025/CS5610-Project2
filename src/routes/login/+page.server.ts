@@ -1,8 +1,8 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { fail, redirect, type RequestEvent } from '@sveltejs/kit';
 import { apiJson, saveToken } from '#lib/server/api.js';
 
 export const actions = {
-  default: async (event) => {
+  default: async (event: RequestEvent) => {
     const form = await event.request.formData();
     const email = String(form.get('email') || '').trim();
     const password = String(form.get('password') || '');

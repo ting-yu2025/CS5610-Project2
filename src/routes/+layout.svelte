@@ -48,12 +48,13 @@
 			<li><a href="/contact/">Contact</a></li>
 			<li><a href="/2048/">2048</a></li>
 			<li><a href="/games/battleship/">Battleship</a></li>
+				<li><a href="/games/dice/">Liar's Dice</a></li>
 		</ul>
 	</nav>
 </header>
 
 {#if data.apiUnavailable}
-	<p role="alert">Battleship service is temporarily unavailable.</p>
+	<p role="alert">Arcade service is temporarily unavailable.</p>
 {/if}
 
 {@render children()}

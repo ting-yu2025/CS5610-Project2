@@ -13,4 +13,5 @@
 
 	<p>Your best 2048 score: {highScoreState.value}</p>
 	<a href="/game/">Play Crossword</a>
+	<p><a href="/games/dice/">Play live Liar's Dice</a></p>
 </main>

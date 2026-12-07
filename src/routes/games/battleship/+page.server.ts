@@ -1,7 +1,7 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { fail, redirect, type RequestEvent } from '@sveltejs/kit';
 import { apiJson } from '#lib/server/api.js';
 
-export async function load(event) {
+export async function load(event: RequestEvent) {
   let result;
   let finishedResult;
   try {
@@ -24,7 +24,7 @@ export async function load(event) {
 }
 
 export const actions = {
-  create: async (event) => {
+  create: async (event: RequestEvent) => {
     const form = await event.request.formData();
     const placementMode = String(form.get('placementMode') || 'random');
     if (!['random', 'manual'].includes(placementMode)) return fail(400, { message: 'Invalid placement mode.' });
@@ -38,7 +38,7 @@ export const actions = {
     if (result.status !== 201) return fail(result.status, { message: result.body.error || 'Could not create a game.' });
     redirect(303, `/games/battleship/${result.body.game.id}`);
   },
-  join: async (event) => {
+  join: async (event: RequestEvent) => {
     const form = await event.request.formData();
     const id = String(form.get('id') || '');
     if (!/^[a-f0-9]{24}$/i.test(id)) return fail(400, { message: 'Invalid game ID.' });
@@ -51,7 +51,7 @@ export const actions = {
     if (result.status !== 201) return fail(result.status, { message: result.body.error || 'Could not join the game.' });
     redirect(303, `/games/battleship/${id}`);
   },
-  ai: async (event) => {
+  ai: async (event: RequestEvent) => {
     const form = await event.request.formData();
     const id = String(form.get('id') || '');
     if (!/^[a-f0-9]{24}$/i.test(id)) return fail(400, { message: 'Invalid game ID.' });

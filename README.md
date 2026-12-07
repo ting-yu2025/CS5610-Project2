@@ -1,6 +1,6 @@
-# Ting-Yu's Arcade — Project 3
+# Ting-Yu's Arcade — CS5610 Project 4
 
-A SvelteKit arcade with Battleship, 2048, and a mini crossword. The Home, About, Contact, and crossword pages were moved from Project 1 into this app.
+A SvelteKit arcade with live Liar's Dice, Battleship, 2048, and a mini crossword. The Home, About, Contact, and crossword pages were moved from Project 1 into this app.
 
 ## Previous Project 2 site
 
@@ -52,3 +52,11 @@ The live app is at [ting-yu-arcade.onrender.com](https://ting-yu-arcade.onrender
 Set `API_BASE_URL` to the Hono server URL (see `.env.example`), then run `npm ci` and `npm run dev`. The backend must have a working MongoDB connection for signup and games.
 
 For Render, build with `npm ci && npm run build` and start with `npm run start`. Add `API_BASE_URL` to the Render service's environment settings. The value is the HTTPS origin of the deployed Hono API, without `/api` at the end.
+
+## Project 4: live Liar's Dice
+
+Open `/games/dice`, log in, and create a room. Share the room link with two other logged-in accounts. Ordinary tabs share one login cookie, so for a solo demo use three separate browser environments, such as a normal window, a private window, and a second browser. Once all three show as connected, any player can click **Start game**. The current player can bid or challenge. The room updates from WebSocket messages without refreshing.
+
+The browser asks the SvelteKit `/games/dice/:id/ticket` endpoint for a short-lived ticket. This endpoint calls the API with the HttpOnly session token, then returns the ticket and public socket URL to the browser. The browser connects directly to the API's `/ws/dice`. The server sends each account only its own dice faces until a challenge reveals the previous round.
+
+Run `npm run typecheck`, `npm run check`, and `npm run build` before deployment. In Render, set `API_BASE_URL` to the HTTPS origin of the API service and use `npm ci && npm run build` / `npm start`. Visiting the page wakes a sleeping free service through a normal user request; the app does not use a keep-awake timer.

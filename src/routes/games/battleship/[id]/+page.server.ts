@@ -1,7 +1,7 @@
-import { fail } from '@sveltejs/kit';
+import { fail, type RequestEvent } from '@sveltejs/kit';
 import { apiJson } from '#lib/server/api.js';
 
-export async function load(event) {
+export async function load(event: RequestEvent) {
   let result;
   try {
     result = await apiJson(event, `/api/games/${event.params.id}`);
@@ -14,7 +14,7 @@ export async function load(event) {
 }
 
 export const actions = {
-  shoot: async (event) => {
+  shoot: async (event: RequestEvent) => {
     const form = await event.request.formData();
     const target = String(form.get('target') || '');
     const match = /^([0-9]),([0-9])$/.exec(target);
@@ -31,7 +31,7 @@ export const actions = {
     if (result.status !== 201) return fail(result.status, { message: result.body.error || 'Could not fire.' });
     return { message: `Shot ${String.fromCharCode(65 + result.body.shot.x)}${result.body.shot.y + 1}: ${result.body.shot.result}.` };
   },
-  place: async (event) => {
+  place: async (event: RequestEvent) => {
     const form = await event.request.formData();
     const ship = String(form.get('ship') || '');
     const x = Number(form.get('x'));
