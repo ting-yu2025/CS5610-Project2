@@ -59,6 +59,22 @@
   }
 
   function challenge() { send({ type: 'challenge', payload: {} }); }
+
+  function diceLabel(count: number, face: number): string {
+    const singular = ['one', 'two', 'three', 'four', 'five', 'six'];
+    const plural = ['ones', 'twos', 'threes', 'fours', 'fives', 'sixes'];
+    return count + ' ' + ((count === 1 ? singular : plural)[face - 1] ?? String(face));
+  }
+
+  function challengeSummary(challenge: NonNullable<DiceView['lastChallenge']>): string {
+    const allDice = Object.values(challenge.dice).flat();
+    const faceCount = allDice.filter((die) => die === challenge.bid.face).length;
+    const wildCount = challenge.bid.face === 1 ? 0 : allDice.filter((die) => die === 1).length;
+    const wildText = wildCount > 0
+      ? ' + ' + wildCount + ' wild ' + (wildCount === 1 ? 'one' : 'ones')
+      : '';
+    return diceLabel(faceCount, challenge.bid.face) + wildText + ' = ' + challenge.matching;
+  }
 </script>
 
 <svelte:head><title>Dice room {data.roomId} | Ting-Yu's Arcade</title></svelte:head>
@@ -71,14 +87,27 @@
     <p>Join this room with your account.</p>
     <form method="POST" action="?/join"><button type="submit">Join room</button></form>
   {:else if view}
+    <p class="dice-identity">You are {view.players.find((player) => player.id === view.yourId)?.name}</p>
     <p role="status" aria-live="polite">{connected ? 'Live connection active' : 'Connecting to the live room…'}</p>
     {#if socketError}<p role="alert">{socketError}</p>{/if}
+    {#if view.status === 'playing'}
+      <p class="dice-turn-status" role="status" aria-live="polite">
+        {#if view.turnPlayerId === view.yourId}
+          Your turn
+        {:else}
+          Waiting for {view.players.find((player) => player.id === view.turnPlayerId)?.name}
+        {/if}
+      </p>
+    {/if}
     <section class="dice-panel">
       <h2>Players</h2>
       <ul class="dice-players">
         {#each view.players as player}
-          <li><strong>{player.name}</strong> — {player.diceCount} dice — {player.connected ? 'connected' : 'disconnected'}
-            {#if view.turnPlayerId === player.id}<strong>(turn)</strong>{/if}</li>
+          <li class={player.id === view.yourId ? 'dice-player-you' : undefined}>
+            <strong>{player.name}</strong>{#if player.id === view.yourId}{' '}<strong>(You)</strong>{/if}
+            — {player.diceCount} dice — {player.connected ? 'connected' : 'disconnected'}
+            {#if view.turnPlayerId === player.id}<strong>(turn)</strong>{/if}
+          </li>
         {/each}
       </ul>
       {#if view.status === 'waiting'}
@@ -94,12 +123,13 @@
           {#each view.yourDice as die}<span class="die" aria-label={`Die showing ${die}`}>{die}</span>{/each}
         </div>
         {#if view.lastBid}
-          <p>Last bid: {view?.players.find((p) => p.id === view?.lastBid?.playerId)?.name} says
-            {view.lastBid.bid.quantity} dice showing {view.lastBid.bid.face}.</p>
-        {:else}<p>No bid yet this round.</p>{/if}
+          <p>{view.players.find((p) => p.id === view.lastBid?.playerId)?.name} bids
+            {diceLabel(view.lastBid.bid.quantity, view.lastBid.bid.face)}.</p>
+        {:else}<p>No bid yet.</p>{/if}
         {#if view.lastChallenge}
-          <p>Last challenge: {view.lastChallenge.matching} matching dice.
-            {view?.players.find((p) => p.id === view?.lastChallenge?.loserId)?.name} lost one die.</p>
+          <p>Result: {challengeSummary(view.lastChallenge)}.
+            {view.lastChallenge.matching >= view.lastChallenge.bid.quantity ? 'Bid correct;' : 'Bid too high;'}
+            {view.players.find((p) => p.id === view.lastChallenge?.loserId)?.name} loses 1 die.</p>
           <ul>
             {#each Object.entries(view.lastChallenge.dice) as [id, dice]}
               <li>{view?.players.find((p) => p.id === id)?.name}: {dice.join(', ')}</li>
@@ -119,7 +149,7 @@
           </select></label>
           <button type="submit" disabled={!connected || view.turnPlayerId !== view.yourId}>Bid</button>
         </form>
-        <button type="button" onclick={challenge} disabled={!connected || !view.lastBid || view.turnPlayerId !== view.yourId}>Challenge last bid</button>
+        <button type="button" onclick={challenge} disabled={!connected || !view.lastBid || view.turnPlayerId !== view.yourId}>Challenge</button>
       </section>
     {/if}
     {#if view.status === 'finished'}

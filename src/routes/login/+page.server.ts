@@ -18,6 +18,6 @@ export const actions = {
     }
     if (result.status !== 201) return fail(result.status, { message: result.body.error || 'Could not sign in.' });
     saveToken(event, result.body.token);
-    redirect(303, '/games/battleship/');
+    redirect(303, '/games/dice/');
   }
 };

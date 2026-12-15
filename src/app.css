@@ -493,7 +493,10 @@ footer {
 .dice-join, .dice-bid { display: flex; flex-wrap: wrap; align-items: end; gap: 0.7rem; margin-block: 1rem; }
 .dice-join label, .dice-bid label { display: grid; gap: 0.2rem; }
 .dice-join input, .dice-bid input, .dice-bid select { min-height: 44px; padding: 0.4rem; border: 1px solid #555; border-radius: 0.35rem; font: inherit; }
+.dice-identity { margin-block: 0.6rem; color: #173e5a; font-size: 1.15rem; font-weight: 700; }
+.dice-turn-status { padding: 0.6rem 0.8rem; border-left: 4px solid #245a93; border-radius: 0.3rem; background: #e7f0ff; font-weight: 700; }
 .dice-players { display: grid; gap: 0.3rem; padding-left: 1.3rem; }
+.dice-player-you { margin-left: -0.5rem; padding: 0.3rem 0.5rem; border-radius: 0.3rem; background: #e7f0ff; }
 .dice-hand { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .die { display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid #244365; border-radius: 0.55rem; background: white; color: #152c48; font-size: 1.5rem; font-weight: 700; }
 .dice-winner { padding: 0.8rem; border: 2px solid #24613e; border-radius: 0.5rem; background: #e8f4ec; color: #173e2a; font-weight: 700; }
