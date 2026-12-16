@@ -39,6 +39,7 @@ npm run build
 - [Arcade app](https://github.com/ting-yu2025/CS5610-Project2)
 - [Shared game rules](https://github.com/ting-yu2025/arcade-core)
 - [Battleship API](https://github.com/ting-yu2025/ting-yu-arcade-api)
+- [Liar's Dice realtime service](https://github.com/ting-yu2025/ting-yu-arcade-realtime)
 
 ## Project 3 Battleship
 
@@ -57,6 +58,8 @@ For Render, build with `npm ci && npm run build` and start with `npm run start`.
 
 Open `/games/dice`, log in, and create a room. Share the room link with two other logged-in accounts. Ordinary tabs share one login cookie, so for a solo demo use three separate browser environments, such as a normal window, a private window, and a second browser. Once all three show as connected, any player can click **Start game**. The current player can bid or challenge. The room updates from WebSocket messages without refreshing.
 
-The browser asks the SvelteKit `/games/dice/:id/ticket` endpoint for a short-lived ticket. This endpoint calls the API with the HttpOnly session token, then returns the ticket and public socket URL to the browser. The browser connects directly to the API's `/ws/dice`. The server sends each account only its own dice faces until a challenge reveals the previous round.
+The browser asks the SvelteKit `/games/dice/:id/ticket` endpoint for a short-lived ticket. This endpoint calls the API with the HttpOnly session token, then returns the ticket and public socket URL to the browser. The browser connects directly to the realtime service's `/ws/dice`. The service sends each account only its own dice faces until a challenge reveals the previous round. Visitors who have not joined can watch without seeing private dice.
 
-Run `npm run typecheck`, `npm run check`, and `npm run build` before deployment. In Render, set `API_BASE_URL` to the HTTPS origin of the API service and use `npm ci && npm run build` / `npm start`. Visiting the page wakes a sleeping free service through a normal user request; the app does not use a keep-awake timer.
+The `/high-score` page lists Liar's Dice winners from saved games. The `/chat` page uses a separate realtime socket and displays saved messages with the verified sender name.
+
+Run `npm run typecheck`, `npm run check`, and `npm run build` before deployment. In Render, set `API_BASE_URL` to the HTTPS origin of the API service and `REALTIME_BASE_URL` to the realtime service origin. Use `npm ci && npm run build` / `npm start`. Visiting the page wakes a sleeping free service through a normal user request; the app does not use a keep-awake timer.

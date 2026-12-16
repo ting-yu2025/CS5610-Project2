@@ -6,7 +6,7 @@ export const POST: RequestHandler = async (event) => {
   try {
     const result = await apiJson(event, '/api/chat/ticket', { method: 'POST' });
     if (result.status !== 200) return json({ error: result.body.error || 'Could not connect to chat' }, { status: result.status });
-    const url = new URL(process.env.API_BASE_URL || 'http://localhost:3000');
+    const url = new URL(process.env.REALTIME_BASE_URL || 'http://localhost:3001');
     url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
     url.pathname = '/ws/chat';
     return json({ ticket: result.body.ticket, socketUrl: url.toString() });

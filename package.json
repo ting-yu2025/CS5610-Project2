@@ -33,6 +33,6 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@ting-yu/arcade-core": "^1.4.0"
+    "@ting-yu/arcade-core": "^1.5.0"
 	}
 }
