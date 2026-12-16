@@ -49,6 +49,7 @@
 			<li><a href="/2048/">2048</a></li>
 			<li><a href="/games/battleship/">Battleship</a></li>
 				<li><a href="/games/dice/">Liar's Dice</a></li>
+				<li><a href="/high-score/">High scores</a></li>
 		</ul>
 	</nav>
 </header>

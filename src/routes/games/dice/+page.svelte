@@ -8,6 +8,7 @@
 <main class="dice-page">
   <h1>Liar's Dice</h1>
   <p>Three to six players bid on hidden dice. Ones are wild. Challenge a bid you do not believe.</p>
+  <p><a href="/high-score">See the high scores</a></p>
   {#if form?.message}<p role="alert">{form.message}</p>{/if}
   {#if data.loggedIn}
     <form method="POST" action="?/create">
