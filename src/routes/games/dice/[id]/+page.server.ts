@@ -8,8 +8,12 @@ export const load: PageServerLoad = async (event) => {
   let result;
   try { result = await apiJson(event, `/api/dice/rooms/${id}`); }
   catch { error(503, 'Dice service is unavailable'); }
-  if (result.status === 401) redirect(303, '/login');
-  if (result.status === 403) return { game: null, roomId: id, canJoin: true };
+  if (result.status === 401 || result.status === 403) {
+    const watch = await apiJson(event, `/api/dice/rooms/${id}/watch`);
+    if (watch.status !== 200) error(watch.status, watch.body.error || 'Could not watch room');
+    return { game: watch.body.game, roomId: id,
+      canJoin: result.status === 403 && watch.body.game.status === 'waiting' };
+  }
   if (result.status !== 200) error(result.status, result.body.error || 'Could not load room');
   return { game: result.body.game, roomId: id, canJoin: false };
 };

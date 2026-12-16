@@ -4,7 +4,10 @@ import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async (event) => {
   try {
-    const result = await apiJson(event, `/api/dice/rooms/${event.params.id}/ticket`, { method: 'POST' });
+    let result = await apiJson(event, `/api/dice/rooms/${event.params.id}/ticket`, { method: 'POST' });
+    if (result.status === 401 || result.status === 403) {
+      result = await apiJson(event, `/api/dice/rooms/${event.params.id}/watch-ticket`, { method: 'POST' });
+    }
     if (result.status !== 200) return json({ error: result.body.error || 'Could not get ticket' }, { status: result.status });
     const url = new URL(process.env.API_BASE_URL || 'http://localhost:3000');
     url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';

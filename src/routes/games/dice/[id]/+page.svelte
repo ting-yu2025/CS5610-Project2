@@ -86,8 +86,13 @@
   {#if data.canJoin}
     <p>Join this room with your account.</p>
     <form method="POST" action="?/join"><button type="submit">Join room</button></form>
-  {:else if view}
-    <p class="dice-identity">You are {view.players.find((player) => player.id === view.yourId)?.name}</p>
+  {/if}
+  {#if view}
+    {#if view.yourId}
+      <p class="dice-identity">You are {view.players.find((player) => player.id === view.yourId)?.name}</p>
+    {:else}
+      <p class="dice-identity">Spectator view: current dice are hidden until a challenge.</p>
+    {/if}
     <p role="status" aria-live="polite">{connected ? 'Live connection active' : 'Connecting to the live room…'}</p>
     {#if socketError}<p role="alert">{socketError}</p>{/if}
     {#if view.status === 'playing'}
@@ -111,17 +116,21 @@
         {/each}
       </ul>
       {#if view.status === 'waiting'}
-        <p>Share this room code with two more accounts. All players must be connected before starting.</p>
-        <form method="POST" action="?/start"><button type="submit" disabled={!connected || view.players.length < 3 || view.players.some((player) => !player.connected)}>Start game</button></form>
+        {#if view.yourId}
+          <p>Share this room code with two more accounts. All players must be connected before starting.</p>
+          <form method="POST" action="?/start"><button type="submit" disabled={!connected || view.players.length < 3 || view.players.some((player) => !player.connected)}>Start game</button></form>
+        {:else}<p>Waiting for the players to start the game.</p>{/if}
       {/if}
     </section>
 
     {#if view.status !== 'waiting'}
       <section class="dice-panel">
-        <h2>Your dice</h2>
-        <div class="dice-hand" aria-label="Your dice">
-          {#each view.yourDice as die}<span class="die" aria-label={`Die showing ${die}`}>{die}</span>{/each}
-        </div>
+        <h2>{view.yourId ? 'Your dice' : 'Current round'}</h2>
+        {#if view.yourId}
+          <div class="dice-hand" aria-label="Your dice">
+            {#each view.yourDice as die}<span class="die" aria-label={`Die showing ${die}`}>{die}</span>{/each}
+          </div>
+        {/if}
         {#if view.lastBid}
           <p>{view.players.find((p) => p.id === view.lastBid?.playerId)?.name} bids
             {diceLabel(view.lastBid.bid.quantity, view.lastBid.bid.face)}.</p>
@@ -139,7 +148,7 @@
       </section>
     {/if}
 
-    {#if view.status === 'playing'}
+    {#if view.status === 'playing' && view.yourId}
       <section class="dice-panel">
         <h2>Your move</h2>
         <form onsubmit={bid} class="dice-bid">
