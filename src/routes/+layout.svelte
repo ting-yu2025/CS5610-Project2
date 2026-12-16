@@ -50,6 +50,7 @@
 			<li><a href="/games/battleship/">Battleship</a></li>
 				<li><a href="/games/dice/">Liar's Dice</a></li>
 				<li><a href="/high-score/">High scores</a></li>
+				<li><a href="/chat/">Chat</a></li>
 		</ul>
 	</nav>
 </header>
